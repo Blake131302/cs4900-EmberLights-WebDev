@@ -32,16 +32,6 @@
     <!-- Example, this dialogue will instead be tied to leaving the page with data in the form -->
     <!-- <button class="cancel-button" (click)="openDialog()">Cancel</button> -->
 
-
-    <!-- Temporary for development-->
-    <!--List Contents-->
-    @for (playlist of playlists(); track playlist.playlistID) {
-        <li class="playlist-row">
-            <app-library-playlists-details [playlist]="playlist" style="color: white"/>
-        </li>
-    } @empty {
-        <li class="playlist-empty">No playlists.</li>
-    }
 </div>
     
     

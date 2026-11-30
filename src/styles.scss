@@ -59,16 +59,13 @@ $card-color: #AAAAAA;
   display: flex;
   flex-direction: column;
   background-color: $card-color;
+  color: black;
 
   width: min(90%, 1000px);
+  margin-block: clamp(1rem, 4vw, 3rem);
+  margin-inline: auto; // Centers the card horizontally inside any block or flex parent
   padding: clamp(1.25rem, 4vw, 3rem);
   box-sizing: border-box;
   border-radius: 8px;
   font-size: clamp(1rem, 1.2vw + 0.75rem, 1.25rem);
-  justify-self: center;
-  margin: 2rem;
-  display: flex;
-  flex-direction: column;
-  color: black;
-  margin: clamp(1rem, 4vw, 3rem);
 }

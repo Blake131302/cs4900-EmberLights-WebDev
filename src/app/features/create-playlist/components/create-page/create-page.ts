@@ -8,6 +8,7 @@ import { Genre } from '../../../../models/Genre';
 import { FormBuilder, ReactiveFormsModule, Validators, ɵInternalFormsSharedModule } from '@angular/forms';
 import { PlaylistService } from '../../../../services/playlist-list-service';
 import { LibraryPlaylistsDetails } from '../../../library/components/library-playlists-details/library-playlists-details';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [MatDialogModule, ɵInternalFormsSharedModule, ReactiveFormsModule, LibraryPlaylistsDetails],
@@ -20,10 +21,7 @@ export class CreatePage {
   private genreService = inject(GenreService);
   private playlistService = inject(PlaylistService);
 
-  private destroyRef = inject(DestroyRef);
-
-  // Temporary for Development REMOVE LATER
-  playlists = this.playlistService.playlists;
+  private router = inject(Router)
 
   readonly genres = toSignal(
     this.genreService.getGenres().pipe(
@@ -46,9 +44,11 @@ export class CreatePage {
     if (this.playlistForm.invalid) return;
 
     const raw = this.playlistForm.getRawValue();
-    this.playlistService.addPlaylist(raw.playlistName ?? '', raw.genreID ?? 0);
+    //TODO Write to playlist service
     console.log("Wrote Playlist");
     this.playlistForm.reset();
+    //TODO Redirect to view playlist page    
+    this.router.navigate(['playlists/1']) //TEMPRORARILY JUST PLAYLIST 1
   }
 
 
