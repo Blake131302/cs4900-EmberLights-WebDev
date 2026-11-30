@@ -23,12 +23,19 @@ export class AlbumsService {
 
   /**
    * Retrieves all albums from database
-   * @returns 
+   * @returns all albums from database
    */
   getAlbums(): Observable<Album[]> {
     return this.http.get<Album[]>(`${environment.apiURL}/album`);
   }
 
+  /**
+   * Retrieves all albums that were released within the last 2 weeks
+   * @returns
+   */
+  getRecentAlbums(): Observable<Album[]> {
+    return this.http.get<Album[]>(`${environment.apiURL}/album/recent`);
+  }
   /**
    * Updates albums albumID and artistName based on ID given
    * @param body 

@@ -34,7 +34,7 @@ export class HomePage implements OnInit {
   private albumService = inject(AlbumsService);
 
   fetchAlbums(): void {
-    this.albumService.getAlbums().pipe(
+    this.albumService.getRecentAlbums().pipe(
       catchError(err => {
         console.error("Failed to fetch albums: ", err);
         return of<Album[]>([]);
