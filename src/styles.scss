@@ -1,4 +1,5 @@
 $background-color: #1E1E1E;
+$card-color: #AAAAAA;
 
 h1 {
     font-family: "Archivo Black", sans-serif;
@@ -30,9 +31,6 @@ html {
   flex-direction: column;
   flex: 1; 
 }
-
-
-$card-color: #AAAAAA;
 
 .content-container {
     display: grid;
