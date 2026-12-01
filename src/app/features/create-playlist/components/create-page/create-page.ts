@@ -75,25 +75,16 @@ export class CreatePage {
     if (updatingId !== undefined) {
       this.updatePlaylist(updatingId, playlistData)
     } else {
-      this.createPlaylist(playlistData)
+      const createdPlaylist = this.createPlaylist(playlistData);
     }
-    
-    /*
-     const raw = this.playlistForm.getRawValue();
-    //TODO Write to playlist service
-    console.log("Wrote Playlist");
-    this.playlistForm.reset();
-    //TODO Redirect to view playlist page    
-    this.router.navigate(['playlists/1']) //TEMPRORARILY JUST PLAYLIST 1
-    }
-    */
   }
 
   updatePlaylist(id: number, playlistData: PlaylistRequestDto) {
-    this.playlistService.updatePlaylist(id, playlistData).subscribe({
+    return this.playlistService.updatePlaylist(id, playlistData).subscribe({
       next: (updatedPlaylist) => {
         this.playlistUpdated.emit(updatedPlaylist);
         this.playlistForm.reset();
+        this.router.navigate(['/playlists', updatedPlaylist.playlistID]);
       },
       error: (err) => console.error("Failed to update song", err)
     });
@@ -101,10 +92,11 @@ export class CreatePage {
   
 
   createPlaylist(playlistData: PlaylistRequestDto) {
-    this.playlistService.addPlaylist(playlistData).subscribe({
+    return this.playlistService.addPlaylist(playlistData).subscribe({
       next: (createdPlaylist) => {
         this.playlistCreated.emit(createdPlaylist);
         this.playlistForm.reset();
+        this.router.navigate(['/playlists', createdPlaylist.playlistID]);
       },
       error: (err) => console.error("Failed to create playlist", err)
     });
