@@ -1,18 +1,16 @@
 import { Component, effect, inject, input, output, DestroyRef } from '@angular/core';
 import { PlaylistDto, PlaylistRequestDto } from '../../../../models/playlistDto';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { ConfirmCancel } from '../../../../shared/components/confirm-cancel/confirm-cancel';
 import { GenreService } from '../../../../services/genre-service';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, of } from 'rxjs';
 import { Genre } from '../../../../models/Genre';
 import { FormBuilder, ReactiveFormsModule, Validators, ɵInternalFormsSharedModule } from '@angular/forms';
 import { PlaylistService } from '../../../../services/playlist-list-service';
-import { LibraryPlaylistsDetails } from '../../../library/components/library-playlists-details/library-playlists-details';
 import { Router } from '@angular/router';
 
 @Component({
-  imports: [MatDialogModule, ɵInternalFormsSharedModule, ReactiveFormsModule, LibraryPlaylistsDetails],
+  imports: [MatDialogModule, ɵInternalFormsSharedModule, ReactiveFormsModule],
   selector: 'app-create-page',
   styleUrl: './create-page.scss',
   templateUrl: './create-page.html',
@@ -22,7 +20,6 @@ export class CreatePage {
   private formbuilder = inject(FormBuilder);
   private dialog = inject(MatDialog);
   private genreService = inject(GenreService);
-  private playlistService = inject(PlaylistService);
 
   private router = inject(Router)
 

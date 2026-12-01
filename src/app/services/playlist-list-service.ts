@@ -2,7 +2,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { Playlist } from '../models/Playlist';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../enviroments/enviroment';
+import { environment } from '../../environments/environment';
 import { GenreService } from './genre-service';
 import { Genre } from '../models/Genre';
 import { PlaylistDto, PlaylistRequestDto } from '../models/playlistDto';
@@ -13,7 +13,7 @@ import { PlaylistDto, PlaylistRequestDto } from '../models/playlistDto';
 export class PlaylistService {
     
     private readonly http = inject(HttpClient);
-    private readonly baseUrl = environment.apiUrl;
+    private readonly baseUrl = environment.apiURL;
 
     genreService = inject(GenreService);
 
