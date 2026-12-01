@@ -1,13 +1,17 @@
 import { Component, effect, inject, input, output, DestroyRef } from '@angular/core';
 import { PlaylistDto, PlaylistRequestDto } from '../../../../models/playlistDto';
+import { Component, DestroyRef, HostListener, inject } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { GenreService } from '../../../../services/genre-service';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { catchError, of } from 'rxjs';
+import { catchError, Observable, of } from 'rxjs';
 import { Genre } from '../../../../models/Genre';
 import { FormBuilder, ReactiveFormsModule, Validators, ɵInternalFormsSharedModule } from '@angular/forms';
 import { PlaylistService } from '../../../../services/playlist-list-service';
 import { Router } from '@angular/router';
+import { LibraryPlaylistsDetails } from '../../../library/components/library-playlists-details/library-playlists-details';
+import { readonly } from '@angular/forms/signals';
+import { HasUnsavedChanges } from '../../../../shared/interfaces/unsaved-changes.guard';
 
 @Component({
   imports: [MatDialogModule, ɵInternalFormsSharedModule, ReactiveFormsModule],
@@ -15,13 +19,14 @@ import { Router } from '@angular/router';
   styleUrl: './create-page.scss',
   templateUrl: './create-page.html',
 })
-export class CreatePage {
+export class CreatePage implements HasUnsavedChanges {
   private playlistService = inject(PlaylistService);
   private formbuilder = inject(FormBuilder);
   private dialog = inject(MatDialog);
   private genreService = inject(GenreService);
 
   private router = inject(Router)
+  private destroyRef = inject(DestroyRef);
 
   readonly genres = toSignal(
     this.genreService.getGenres().pipe(
@@ -88,6 +93,28 @@ export class CreatePage {
       },
       error: (err) => console.error("Failed to update song", err)
     });
+  }
+
+  canDeactivate(): boolean | Observable<boolean> {
+    if (this.playlistForm.dirty) {
+      return this.openDialog();
+    }
+    return true;
+  }
+
+  openDialog(): Observable<boolean> {
+    const dialogRef = this.dialog.open(ConfirmCancel, {
+      width: '400px',
+      disableClose: true,
+      data: { name: 'Create Playlist' },
+    });
+
+    return dialogRef.afterClosed();
+  }
+
+  @HostListener('window:beforeunload', ['$event'])
+  onBeforeUnload(event: BeforeUnloadEvent): void {
+    event.preventDefault();
   }
   
 
