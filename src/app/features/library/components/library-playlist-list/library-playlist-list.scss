@@ -18,7 +18,7 @@ ul.playlist-list {
 // Format as a grid
 .playlist-header, .playlist-row {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    grid-template-columns: 2fr 1fr 1fr 2fr 1fr;
     column-gap: 2px; 
     padding: 10px;
     align-items: center;
@@ -26,4 +26,6 @@ ul.playlist-list {
     column-rule: 2px solid #1E1E1E;
     border-color: $playlist-list-border;
     color: #1E1E1E;
+    text-align: center;
+
 }
