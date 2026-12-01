@@ -12,18 +12,24 @@ $button-color: #1E1E1E;
   box-sizing: border-box;
   height: 100vh;
   width: clamp(220px, 20vw, 280px);
-  padding: 2.5rem 1.5rem;
+  padding: 2.5rem 1.5rem 1.75rem;
   margin: 0;
 
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
   align-items: stretch;
 
   font-family: system-ui, "-apple-system", Arial, sans-serif;
 }
 
-.nav-item {
+.nav-links {
+  flex: 1; // Fills remaining height above footer
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly; // Evenly spaces Home, Create, and Library
+}
+
+.nav-item, .footer-nav-item {
   background-color: $button-color;
   color: whitesmoke;
   text-decoration: none;
@@ -32,6 +38,7 @@ $button-color: #1E1E1E;
   letter-spacing: 0.02em;
 
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   width: 100%;
@@ -53,11 +60,28 @@ $button-color: #1E1E1E;
     transform: translateY(0);
   }
 
-  // Pair with Angular's routerLinkActive="active"
   &.active {
     background-color: whitesmoke;
     color: $button-color;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+}
+
+footer {
+  display: flex;
+  flex-direction: row;
+  gap: 0.75rem;
+  padding-top: 1rem;
+}
+
+.footer-nav-item {
+  background-color: rgba($button-color, 0.72);
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.65rem 0.75rem;
+
+  &:hover {
+    background-color: rgba($button-color, 0.9);
   }
 }
 
@@ -77,7 +101,18 @@ $button-color: #1E1E1E;
     gap: 0.75rem;
   }
 
-  .nav-item {
+  .nav-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  footer {
+    padding-top: 0;
+    flex: 1 1 auto;
+  }
+
+  .nav-item, .footer-nav-item {
     width: auto;
     flex: 1 1 auto;
     padding: 0.75rem 1.25rem;
