@@ -1,7 +1,9 @@
-  import { Component, inject, signal } from '@angular/core';
+  import { Component, computed, inject, signal } from '@angular/core';
   import { PlaylistService } from '../../../../services/playlist-list-service';
   import { Playlist } from '../../../../models/Playlist';
   import { LibraryPlaylistsDetails } from '../library-playlists-details/library-playlists-details';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, of } from 'rxjs';
 
   @Component({
     imports: [LibraryPlaylistsDetails],
@@ -14,34 +16,19 @@
 
     playlistService = inject(PlaylistService)
 
-    playlists = this.playlistService.playlists;
-
-    newPlaylist = signal<Playlist>({
-      playlistID: 0,
-      playlistName: '',
-      genres:{
-        genreID: 1,
-        genreName: ''
-      },
-      creationTime: '',
-      numberSongs: 0
-    })
-
-    onNameInput(event: Event): void {
-      const playlistName = (event.target as HTMLInputElement).value;
-      this.newPlaylist.update(p => ({ ...p, playlistName }));
-    }
-
-    addPlaylist(): void {
-      const current = this.newPlaylist();
-      this.playlistService.addPlaylist(current.playlistName, current.genres.genreID);
-      this.newPlaylist.set({ playlistID: 0, playlistName: '', genres:{genreID: 1,genreName: ''}, creationTime: '', numberSongs: 0 });
-    }
-
-    ngOnInit(): void {
-      this.playlistService.getPlaylists().subscribe({
-        next: (data) => this.playlists.set(data),
-        error: (err) => console.error('Failed to fetch data:', err)
+    private readonly fetchedPlaylists = toSignal(
+    this.playlistService.getPlaylists().pipe(
+      catchError(err => {
+        console.error('Failed to fetch playlists:', err);
+        return of<Playlist[]>([]);
       })
-    }
+    ),
+    { initialValue: [] }
+  );
+
+  readonly playlists = computed(() => [
+    ...this.fetchedPlaylists(),
+    ...this.playlistService.addedPlaylists(),
+  ]);
+
   }

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { LibraryPage } from './features/library/components/library-page/library-page';
+import { CreatePage } from './features/create-playlist/components/create-page/create-page';
 import { SongList } from './features/song-list/components/song-list/song-list';
 import { CreatePage } from './features/create-playlist/components/create-page/create-page';
 import { HelpPage } from './features/dashboard/components/help-page/help-page';

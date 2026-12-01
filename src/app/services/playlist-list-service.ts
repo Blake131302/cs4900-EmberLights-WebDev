@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../enviroments/enviroment';
 import { GenreService } from './genre-service';
 import { Genre } from '../models/Genre';
+import { PlaylistDto, PlaylistRequestDto } from '../models/playlistDto';
 
 @Injectable({
     providedIn: 'root',
@@ -15,34 +16,21 @@ export class PlaylistService {
     private readonly baseUrl = environment.apiUrl;
 
     genreService = inject(GenreService);
-    genre = signal<Genre[]>([]);
 
-    playlists = signal<Playlist[]>([]);
+    private readonly _addedPlaylists = signal<Playlist[]>([]);
+    readonly addedPlaylists = this._addedPlaylists.asReadonly();
+    private nextLocalId = -1;
 
     getPlaylists(): Observable<Playlist[]>{
         return this.http.get<Playlist[]>(`${this.baseUrl}/playlist`)
     }
 
-    addPlaylist(name: string, genre: number): void {
-        const trimmedName = name.trim();
-        if (!trimmedName) return;
+    addPlaylist(playlist: PlaylistRequestDto): Observable<PlaylistDto> {
+        return this.http.post<PlaylistDto>(`${this.baseUrl}/playlist`, playlist)
+    }
 
-        this.genreService.getGenreById(genre).subscribe({
-            next: (fetchedGenre: Genre) => {
-                this.playlists.update(list => [
-                ...list,
-                {
-                    playlistID: list.length + 1,
-                    playlistName: trimmedName,
-                    genres: fetchedGenre,
-                    creationTime: new Date().toISOString().slice(0, 10),
-                    numberSongs: 0
-                }
-                ]);
-            },
-            error: (err) => {
-                console.error('Could not fetch genre:', err);
-            }
-        });
+    updatePlaylist(id: number, playlist: PlaylistRequestDto): Observable<PlaylistDto> {
+        const updatedPlaylist: PlaylistRequestDto = {...playlist, playlistID: id}
+        return this.http.put<PlaylistDto>(`${this.baseUrl}/playlist/${id}`, updatedPlaylist);
     }
 }
