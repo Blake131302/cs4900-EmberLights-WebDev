@@ -23,13 +23,3 @@
     </li>
     }
 </ul>
-
-<div class="add-playlist">
-  <input
-    type="text"
-    placeholder="Playlist name"
-    [value]="newPlaylist().playlistName"
-    (input)="onNameInput($event)"
-  />
-  <button type="button" (click)="addPlaylist()">Add Playlist</button>
-</div>

@@ -1,0 +1,20 @@
+export interface GenreDto {
+    genreID: number;
+    genreName?: string;
+}
+
+export interface PlaylistRequestDto {
+    playlistID?: number;
+    playlistName?: string;
+    genreID?: number;
+    creationTime?: string;
+    numberSongs?: number;
+}
+
+export interface PlaylistDto {
+    playlistID: number;
+    playlistName: string;
+    genres: GenreDto
+    creationTime: string | number;
+    numberSongs: number;
+}

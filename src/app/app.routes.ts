@@ -1,7 +1,9 @@
 import { Routes } from '@angular/router';
 import { LibraryPage } from './features/library/components/library-page/library-page';
+import { CreatePage } from './features/create-playlist/components/create-page/create-page';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'library', pathMatch: 'full' },
     { path: 'library', component: LibraryPage },
+    { path: 'create-playlist', component: CreatePage}
 ];
