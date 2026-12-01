@@ -1,4 +1,4 @@
-import { Component, effect, inject, input, output, DestroyRef } from '@angular/core';
+import { effect, input, output } from '@angular/core';
 import { PlaylistDto, PlaylistRequestDto } from '../../../../models/playlistDto';
 import { Component, DestroyRef, HostListener, inject } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
 import { LibraryPlaylistsDetails } from '../../../library/components/library-playlists-details/library-playlists-details';
 import { readonly } from '@angular/forms/signals';
 import { HasUnsavedChanges } from '../../../../shared/interfaces/unsaved-changes.guard';
+import { ConfirmCancel } from '../../../../shared/components/confirm-cancel/confirm-cancel';
 
 @Component({
   imports: [MatDialogModule, ɵInternalFormsSharedModule, ReactiveFormsModule],
