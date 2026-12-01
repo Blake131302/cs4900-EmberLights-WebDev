@@ -1,6 +1,6 @@
-import { Component, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { BehaviorSubject, catchError, of, switchMap } from 'rxjs';
+import { Component, inject, input, signal } from '@angular/core';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { BehaviorSubject, catchError, combineLatest, of, switchMap } from 'rxjs';
 import { Song } from '../../../../models/song';
 import { PlaylistSong } from '../../../../services/playlist-song';
 import { SongDetailCard } from '../song-detail-card/song-detail-card';
@@ -18,22 +18,24 @@ export class PlaylistSongList {
   readonly loadError = signal(false);
   readonly editingSong = signal<Song | null>(null);
 
+  playlistID = input.required<number>();
+
   private readonly refresh$ =
     new BehaviorSubject<void>(undefined);
 
   readonly displayedSongs = toSignal(
-    this.refresh$.pipe(
-      switchMap(() =>
-        this.playlistSongService.getSongs().pipe(
-          catchError(() => {
-            this.loadError.set(true);
-            return of<Song[]>([]);
-          })
+      combineLatest([toObservable(this.playlistID), this.refresh$]).pipe(
+        switchMap(([id]) =>
+          this.playlistSongService.getSongs(id).pipe(
+            catchError(() => {
+              this.loadError.set(true);
+              return of<Song[]>([]);
+            })
+          )
         )
-      )
-    ),
-    { initialValue: [] }
-  );
+      ),
+      { initialValue: [] }
+    );
 
   refreshSongs(): void {
     this.loadError.set(false);
