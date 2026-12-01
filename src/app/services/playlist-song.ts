@@ -9,8 +9,8 @@ export class PlaylistSong {
   private readonly http = inject(HttpClient);
   private readonly baseURL = environment.apiURL;
 
-  getSongs(): Observable<Song[]> {
-    return this.http.get<Song[]>(`${this.baseURL}/song`);
+  getSongs(playlistID: number): Observable<Song[]> {
+    return this.http.get<Song[]>(`${this.baseURL}/song/playlist/${playlistID}`);
   }
 
   createSong(song: SongRequestDto): Observable<Song> {
