@@ -23,11 +23,7 @@ ul.playlist-list {
     padding: 10px;
     align-items: center;
     column-gap: 2rem;
-    column-rule: 1px solid #1E1E1E;
+    column-rule: 2px solid #1E1E1E;
     border-color: $playlist-list-border;
-}
- 
-.playlist-summary {
-    padding: 10px;
-    list-style-type: none;
+    color: #1E1E1E;
 }
