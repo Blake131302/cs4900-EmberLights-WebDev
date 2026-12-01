@@ -1,10 +1,18 @@
-import { Component, effect, inject, input, output } from '@angular/core';
-import { PlaylistService } from '../../../../services/playlist-list-service';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, effect, inject, input, output, DestroyRef } from '@angular/core';
 import { PlaylistDto, PlaylistRequestDto } from '../../../../models/playlistDto';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { ConfirmCancel } from '../../../../shared/components/confirm-cancel/confirm-cancel';
+import { GenreService } from '../../../../services/genre-service';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, of } from 'rxjs';
+import { Genre } from '../../../../models/Genre';
+import { FormBuilder, ReactiveFormsModule, Validators, ɵInternalFormsSharedModule } from '@angular/forms';
+import { PlaylistService } from '../../../../services/playlist-list-service';
+import { LibraryPlaylistsDetails } from '../../../library/components/library-playlists-details/library-playlists-details';
+import { Router } from '@angular/router';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [MatDialogModule, ɵInternalFormsSharedModule, ReactiveFormsModule, LibraryPlaylistsDetails],
   selector: 'app-create-page',
   styleUrl: './create-page.scss',
   templateUrl: './create-page.html',
@@ -12,6 +20,22 @@ import { PlaylistDto, PlaylistRequestDto } from '../../../../models/playlistDto'
 export class CreatePage {
   private playlistService = inject(PlaylistService);
   private formbuilder = inject(FormBuilder);
+  private dialog = inject(MatDialog);
+  private genreService = inject(GenreService);
+  private playlistService = inject(PlaylistService);
+
+  private router = inject(Router)
+
+  readonly genres = toSignal(
+    this.genreService.getGenres().pipe(
+      catchError(err => {
+        console.error("Failed to load genres:", err);
+        return of<Genre[]>([])
+      })
+    ),
+    {initialValue: [] }
+  );
+
 
   changingPlaylist = input<PlaylistDto>();
   
@@ -56,7 +80,16 @@ export class CreatePage {
     } else {
       this.createPlaylist(playlistData)
     }
-    this.createPlaylist(playlistData)
+    
+    /*
+     const raw = this.playlistForm.getRawValue();
+    //TODO Write to playlist service
+    console.log("Wrote Playlist");
+    this.playlistForm.reset();
+    //TODO Redirect to view playlist page    
+    this.router.navigate(['playlists/1']) //TEMPRORARILY JUST PLAYLIST 1
+    }
+    */
   }
 
   updatePlaylist(id: number, playlistData: PlaylistRequestDto) {

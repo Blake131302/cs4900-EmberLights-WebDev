@@ -1,0 +1,9 @@
+.albumMessage {
+    text-align: center;
+}
+
+.albums {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+}

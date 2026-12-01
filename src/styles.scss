@@ -1,5 +1,23 @@
 $background-color: #1E1E1E;
 
+h1 {
+    font-family: "Archivo Black", sans-serif;
+    size: 40px;
+}
+
+h2 {
+    font-family: "Archivo", sans-serif;
+    font-weight: bold;
+    size: 32px;
+}
+
+h3, h4, h5 {
+    font-family: "Montserrat", sans-serif;
+}
+
+p {
+    font-family: "Montserrat", sans-serif;
+}
 html {
   background-color: $background-color;
   margin: 0;
@@ -14,3 +32,40 @@ html {
 }
 
 
+$card-color: #AAAAAA;
+
+.content-container {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
+}
+
+.site-banner {
+    grid-column: 2;
+}
+
+.nav-bar {
+    grid-column: 1;
+    grid-row: 1 / -1;
+}
+
+.main-content {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.main-card {
+  display: flex;
+  flex-direction: column;
+  background-color: $card-color;
+  color: black;
+
+  width: min(90%, 1000px);
+  margin-block: clamp(1rem, 4vw, 3rem);
+  margin-inline: auto; // Centers the card horizontally inside any block or flex parent
+  padding: clamp(1.25rem, 4vw, 3rem);
+  box-sizing: border-box;
+  border-radius: 8px;
+  font-size: clamp(1rem, 1.2vw + 0.75rem, 1.25rem);
+}

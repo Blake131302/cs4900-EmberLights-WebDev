@@ -1,9 +1,12 @@
-<link rel="stylesheet" href="app.scss">
-
 <div class="content-container">
   <app-site-banner class="site-banner"></app-site-banner>
   <app-nav-bar class="nav-bar"></app-nav-bar>
   <div class="main-content">
     <router-outlet></router-outlet>
+    <footer>
+      <!-- Bottom links -->
+      <div class="footer-nav-item" routerLink="/help">Help</div>
+      <div class="footer-nav-item" routerLink="/about">About</div>
+    </footer>
   </div>
 </div>
