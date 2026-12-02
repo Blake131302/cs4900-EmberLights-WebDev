@@ -66,8 +66,14 @@
             }
         </div>
 
-        <div class="create-button">
-            <button type="Submit" [disabled]="playlistForm.invalid">Create</button>
+        <div class="button-group">
+            <div class="cancel-button">
+                <button type="button" (click)="router.navigate([''])">Cancel</button>
+            </div>
+            
+            <div class="create-button">
+                <button type="Submit" [disabled]="playlistForm.invalid">Create</button>
+            </div>
         </div>
     </form>
 
