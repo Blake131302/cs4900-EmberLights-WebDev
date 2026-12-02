@@ -12,6 +12,26 @@ $button-color: #1E1E1E;
     text-align: center;
 }
 
+.error-message {
+    grid-column: 2;
+    justify-self: stretch; // Makes the error box match the full width of the input
+    box-sizing: border-box;
+    background-color: #fee2e2; // Light red background for high contrast on gray
+    color: #991b1b; // Deep red text (accessible WCAG AAA contrast)
+    border-radius: 4px;
+    padding: 0.4em 0.65em;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-top: -0.35em;
+}
+
+input.invalid-input, select.invalid-input {
+    border: 2px dashed #b91c1c;
+    background-color: #fef2f2; // Subtle red tint inside the input box
+    outline: none;
+}
+
+
 form {
     justify-content: center;
     align-items: center;
@@ -65,5 +85,10 @@ form {
             justify-self: start;
             text-align: left;
         }
+    }
+
+    .error-message {
+        grid-column: 1;
+        margin-top: 0;
     }
 }

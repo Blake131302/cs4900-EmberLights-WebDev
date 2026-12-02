@@ -3,12 +3,30 @@
         <h1 class="page-header">Create a Playlist</h1>
         <div class="input-item">
             <label for="playlist-name">Playlist Name:</label>
-            <input type="text" id="playlist-name" name="playlist-name" formControlName="playlistName">
+            <input 
+                type="text" 
+                id="playlist-name" 
+                name="playlist-name" 
+                formControlName="playlistName" 
+                [class.invalid-input]="playlistForm.controls.playlistName.invalid && playlistForm.controls.playlistName.touched"
+            />
+            <!-- Error Message-->
+            @if (playlistForm.controls.playlistName.invalid && playlistForm.controls.playlistName.touched) {
+                <div class="error-message">
+                    Playlist name is required.
+                </div>
+            }
+
         </div>
 
         <div class="input-item">
             <label for="genre">Genre:</label>
-            <select id="genre" name="genre" formControlName="genreID">
+            <select 
+                id="genre" 
+                name="genre" 
+                formControlName="genreID" 
+                [class.invalid-input]="playlistForm.controls.genreID.invalid && playlistForm.controls.genreID.touched"
+            >
                 @for (genre of genres(); track genre.genreID) {
                     <option [ngValue]="genre.genreID">{{ genre.genreName }}</option>
                 } @empty {
@@ -16,11 +34,36 @@
                 }
 
             </select>
+            <!-- Error Message-->
+            @if (playlistForm.controls.genreID.invalid && playlistForm.controls.genreID.touched) {
+                <div class="error-message">
+                    Genre is required.
+                </div>
+            }
+            
         </div>
 
         <div class="input-item">
-            <label for="num-songs">Number of Songs:</label>
-            <input type="number" id="numberSongs" name="numberSongs" formControlName="numberSongs">
+            <label for="numberSongs">Number of Songs:</label>
+            <input 
+                type="number" 
+                id="numberSongs" 
+                name="numberSongs" 
+                formControlName="numberSongs" 
+                [class.invalid-input]="playlistForm.controls.numberSongs.invalid && playlistForm.controls.numberSongs.touched"
+            />
+            <!-- Error Message-->
+            @if (playlistForm.controls.numberSongs.invalid && playlistForm.controls.numberSongs.touched) {
+                <div class="error-message">
+                    @if (playlistForm.controls.numberSongs.errors?.['required']) {
+                        Number of songs is required.
+                    } @else if (playlistForm.controls.numberSongs.errors?.['min']) {
+                        Number of songs must be at least 1.
+                    } @else if (playlistForm.controls.numberSongs.errors?.['pattern']) {
+                        Number of songs must be an integer.
+                    }
+                </div>
+            }
         </div>
 
         <div class="create-button">
