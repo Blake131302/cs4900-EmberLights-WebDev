@@ -18,7 +18,7 @@ export class LibraryPlaylistList {
   playlistService = inject(PlaylistService)
 
   readonly currentPage = signal<number>(1);
-  readonly pageSize = signal<number>(10);
+  readonly pageSize = signal<number>(5);
   readonly searchControl = new FormControl('', { nonNullable: true });
 
   private readonly searchQuery = toSignal(
