@@ -1,4 +1,4 @@
-import { effect, input, output } from '@angular/core';
+import { effect, input, output, signal } from '@angular/core';
 import { PlaylistDto, PlaylistRequestDto } from '../../../../models/playlistDto';
 import { Component, HostListener, inject } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
@@ -24,7 +24,9 @@ export class CreatePage implements HasUnsavedChanges {
   private dialog = inject(MatDialog);
   private genreService = inject(GenreService);
 
-  private router = inject(Router)
+  private router = inject(Router);
+
+  submitError = signal<string | null>(null);
 
   readonly genres = toSignal(
     this.genreService.getGenres().pipe(
@@ -74,6 +76,8 @@ export class CreatePage implements HasUnsavedChanges {
       return; 
     }
 
+    this.submitError.set(null); //Clear previous errors
+
     const raw = this.playlistForm.getRawValue();
     const updatingId = this.changingPlaylist()?.playlistID;
 
@@ -121,7 +125,9 @@ export class CreatePage implements HasUnsavedChanges {
 
   @HostListener('window:beforeunload', ['$event'])
   onBeforeUnload(event: BeforeUnloadEvent): void {
-    event.preventDefault();
+    if (this.playlistForm.dirty) {
+      event.preventDefault();
+    }
   }
   
 
@@ -132,7 +138,10 @@ export class CreatePage implements HasUnsavedChanges {
         this.playlistForm.reset();
         this.router.navigate(['/playlists', createdPlaylist.playlistID]);
       },
-      error: (err) => console.error("Failed to create playlist", err)
+      error: (err) => {
+        this.submitError.set("Failed to create playlist. Try fewer songs.");
+        console.error("Failed to create playlist", err);
+      }
     });
   }
 

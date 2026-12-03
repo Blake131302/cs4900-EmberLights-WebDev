@@ -24,18 +24,13 @@ export class DurationPipe implements PipeTransform {
   standalone: true
 })
 export class DurationToArrayPipe implements PipeTransform {
-  transform(value: string | null | undefined): number[] | undefined {
-    if (!value) {
-      return;
-    }
-
-    const parts = value.split(':').map(part => Number(part));
-
-    if (parts.length < 3 || parts.some(isNaN)) {
-      return;
-    }
-
-    return parts.slice(0, 3);
+  transform(value: number[] | string | null | undefined): string {
+    if (!value) return '00:00:00';
+    if (typeof value === 'string') return value;
+    const [hours = 0, minutes = 0, seconds = 0] = value;
+    return [hours, minutes, seconds]
+      .map(part => String(part).padStart(2, '0'))
+      .join(':');
   }
 }
 

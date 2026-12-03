@@ -24,7 +24,7 @@ export class PlaylistService {
     }
 
     addPlaylist(playlist: PlaylistRequestDto): Observable<PlaylistDto> {
-        return this.http.post<PlaylistDto>(`${this.baseUrl}/playlist`, playlist)
+        return this.http.post<PlaylistDto>(`${this.baseUrl}/playlist`, playlist);
     }
 
     updatePlaylist(id: number, playlist: PlaylistRequestDto): Observable<PlaylistDto> {

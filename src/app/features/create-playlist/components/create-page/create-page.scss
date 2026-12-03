@@ -31,6 +31,12 @@ input.invalid-input, select.invalid-input {
     outline: none;
 }
 
+.submit-error {
+    justify-self: center;
+    color: #b91c1c; // Deep red text for error
+    font-weight: bold;
+    margin-top: 1em;
+}
 
 form {
     justify-content: center;

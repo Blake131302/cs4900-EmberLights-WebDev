@@ -75,6 +75,12 @@
                 <button type="Submit" [disabled]="playlistForm.invalid">Create</button>
             </div>
         </div>
+
+        @if (submitError()) {
+            <div class="submit-error">
+                {{ submitError() }}
+            </div>
+        }
     </form>
 
 </div>
