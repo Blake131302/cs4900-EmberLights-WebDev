@@ -4,13 +4,12 @@ import { RouterLink } from '@angular/router';
 import { AlbumsService } from '../../../../services/albums.service';
 import { FormsModule } from '@angular/forms';
 import { AlbumCard } from './album-card/album-card.component';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { AlbumForm } from './album-form/album-form';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Album } from '../../../../shared/interfaces/album.interface';
 import { catchError, of } from 'rxjs';
 
 @Component({
-  imports: [RouterLink, FormsModule, AlbumCard, AlbumForm],
+  imports: [RouterLink, FormsModule, AlbumCard],
   selector: 'app-home-page',
   standalone: true,
   styleUrl: './home-page.scss',

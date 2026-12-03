@@ -25,24 +25,4 @@ export class AlbumCard {
   })
 
   readonly album = input.required<Album>();
-
-  // updateAlbum(albumID: number): void {
-  //   this.form.setValue({
-  //     albumName: "Terraformer",
-  //     artistName: "Thank You Scientist"
-  //   })
-
-  //   const payload = this.form.value;
-  //   console.log(`Form Value: ${payload}`);
-  //   this.albumService.updateAlbum(albumID, payload).subscribe({
-  //     next: (updatedAlbum) => {
-  //       this.isSubmitting.set(false);
-  //       this.albumUpdated.emit(payload);
-  //     },
-  //     error: (err) => {
-  //       this.isSubmitting.set(false);
-  //       this.errMessage.set("Failed to update album");
-  //     }
-  //   });
-  // }
 }
