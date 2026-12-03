@@ -1,4 +1,4 @@
 <span> <a routerLink="/playlists/{{playlist().playlistID}}"> {{ playlist().playlistName}} </a></span>
 <span>{{ playlist().genres.genreName }}</span>
 <span>{{ playlist().numberSongs }}</span>
-<span>{{ playlist().creationTime }}</span>
+<span>{{ playlist().creationTime | date:'shortDate' }}</span>

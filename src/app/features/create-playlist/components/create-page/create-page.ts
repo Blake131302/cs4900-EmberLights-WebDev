@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 import { effect, input, output, signal } from '@angular/core';
 import { PlaylistDto, PlaylistRequestDto } from '../../../../models/playlistDto';
+=======
+import { effect, input, output } from '@angular/core';
+import { PlaylistDto, PlaylistRequestDto } from '../../../../models/Playlist';
+>>>>>>> f94dbc794f743ae6884fd2c43180d8c3059b2187
 import { Component, HostListener, inject } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { GenreService } from '../../../../services/genre-service';

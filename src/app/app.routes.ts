@@ -15,6 +15,5 @@ export const routes: Routes = [
     { path: 'help', component: HelpPage},
     { path: 'create-playlist', component: CreatePage, canDeactivate: [unsavedChangesGuard]},
     { path: 'playlists/:id', component: PlaylistDetail },
-    { path: 'help', component: HelpPage },
     { path: 'about', component: AboutPage }
 ];

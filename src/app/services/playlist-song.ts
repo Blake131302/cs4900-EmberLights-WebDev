@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Song, SongRequestDto } from '../models/song';
-import { PlaylistDto } from '../models/playlistDto';
+import { PlaylistDto } from '../models/Playlist';
 import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
