@@ -1,24 +1,27 @@
 <div class="main-card">
-  <h3>Monthly Statistics</h3>
-  <p>Total Playlists: {{ monthlyStats.totalPlaylists }}</p>
-  <p>Total Artists: {{ monthlyStats.totalArtists }}</p>
-  <p>Total Genres: {{ monthlyStats.totalGenres }}</p>
-  <p>Total Songs: {{ monthlyStats.totalSongs }}</p>
-  <a routerLink="/more-stats">More Statistics</a>
 
-  <div class="albumMessage">
-      @if (albums().length > 0) {
-      <p>Displaying {{ albums().length }} recently added albums.</p>
-      }
+  <div class="stats">
+    <h3>Monthly Statistics</h3>
+    <p>Total Albums: {{ stats()?.albums }}</p>
+    <p>Total Songs: {{ stats()?.songs }}</p>
+    <p>Total Genres: {{ stats()?.genres }}</p>
+    <p>Total Playlists: {{ stats()?.playlists }}</p>
+    <a routerLink="/more-stats">More Statistics</a>
   </div>
 
-  <div class="albums">
-  @for (album of albums(); track album.albumID) {
-    <app-album-card 
-      [album]="album" 
-      (albumUpdated)="fetchAlbums()"/>
-  } @empty {
-    <p>No recent albums found.</p>
-  }
+  <div class="albums-layout">
+    <div class="albumMessage">
+      @if (albums().length > 0) {
+        <p>Displaying {{ albums().length }} recently added albums.</p>
+      }
+    </div>
+
+    <div class="albums">
+      @for (album of albums(); track album.albumID) {
+        <app-album-card [album]="album" (albumUpdated)="fetchAlbums()" />
+      } @empty {
+        <p>No recent albums found.</p>
+      }
+    </div>
   </div>
 </div>
