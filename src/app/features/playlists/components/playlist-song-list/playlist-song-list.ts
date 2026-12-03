@@ -1,5 +1,5 @@
 import { Component, DestroyRef, inject, input, signal } from '@angular/core';
-import { toObservable, toSignal, takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { toObservable, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 import { BehaviorSubject, catchError, combineLatest, EMPTY, finalize, of, switchMap } from 'rxjs';
 import { Song } from '../../../../models/song';
@@ -28,23 +28,26 @@ export class PlaylistSongList {
   private readonly refresh$ =
     new BehaviorSubject<void>(undefined);
 
-  readonly displayedSongs = toSignal(
-    combineLatest([toObservable(this.playlistID), this.refresh$]).pipe(
-      switchMap(([id]) => {
-        this.loadError.set(false);
-        this.isLoading.set(true);
+  readonly displayedSongs = signal<Song[]>([]); //Writable signal so we don't have to reload all songs on replace
 
-        return this.playlistSongService.getSongs(id).pipe(
-          catchError(() => {
-            this.loadError.set(true);
-            return of<Song[]>([]);
-          }),
-          finalize(() => this.isLoading.set(false))
-        );
-      })
-    ),
-    { initialValue: [] }
-  );
+   constructor() { //Get playlist songs on init
+    combineLatest([toObservable(this.playlistID), this.refresh$]) //combine latest takes in the latest emissions from these observables and emits them as an array [id, refresh emission]. We use this to trigger a refresh when the playlistID changes or when the refresh$ subject emits.
+      .pipe(
+        switchMap(([id]) => {
+          this.loadError.set(false);
+          this.isLoading.set(true);
+
+          return this.playlistSongService.getSongs(id).pipe(
+            catchError(() => {
+              this.loadError.set(true);
+              return of<Song[]>([]);
+            }),
+            finalize(() => this.isLoading.set(false))
+          );
+        }),
+        takeUntilDestroyed(this.destroyRef)
+      ).subscribe(songs => this.displayedSongs.set(songs));
+  }
 
   refreshSongs(): void {
     this.loadError.set(false);
@@ -79,7 +82,22 @@ export class PlaylistSongList {
       takeUntilDestroyed(this.destroyRef),
       finalize(() => this.isReplacing.set(false))
     ).subscribe({
-      next: () => this.refreshSongs(),
+      next: (playlistDto) => {
+        this.displayedSongs.update(currentSongs => {
+          const currentIds = new Set(currentSongs.map(s => s.songID));
+          const replacementSong = playlistDto.songs.find(
+            s => !currentIds.has(s.songID)
+          );
+
+          if (!replacementSong) {
+            return currentSongs;
+          }
+
+          return currentSongs.map(s =>
+            s.songID === song.songID ? replacementSong : s
+          );
+        });
+      },
       error: () => this.replaceError.set(true)
     });
   }

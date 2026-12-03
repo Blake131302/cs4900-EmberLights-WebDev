@@ -4,7 +4,6 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { GenreService } from './genre-service';
-import { Genre } from '../models/Genre';
 import { PlaylistDto, PlaylistRequestDto } from '../models/playlistDto';
 
 @Injectable({
@@ -19,7 +18,6 @@ export class PlaylistService {
 
     private readonly _addedPlaylists = signal<Playlist[]>([]);
     readonly addedPlaylists = this._addedPlaylists.asReadonly();
-    private nextLocalId = -1;
 
     getPlaylists(): Observable<Playlist[]>{
         return this.http.get<Playlist[]>(`${this.baseUrl}/playlist`)
