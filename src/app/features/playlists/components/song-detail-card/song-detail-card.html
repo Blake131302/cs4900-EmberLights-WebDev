@@ -1,16 +1,17 @@
 <div class="song-card">
-  <h4>{{ song().songName }}</h4>
+    <div class="song-info">
+        <h4>{{ song().songName }}</h4>
 
-  <p>Song ID: {{ song().songID }}</p>
-  <p>Genre: {{ song().genre.genreName }}</p>
-  <p>Album: {{ song().album.albumName }}</p>
-  <p>Artist: {{ song().album.artistName }}</p>
+        <p>Artist: {{ song().album.artistName }}</p>
+        <p>Album: {{ song().album.albumName }}</p>
+        <p>Genre: {{ song().genre.genreName }}</p>
+    </div>
 
-  <button
-    type="button"
-    [disabled]="editDisabled()"
-    (click)="edit.emit(song())"
-  >
-    Edit
-  </button>
+    <button
+        type="button"
+        [disabled]="replaceDisabled()"
+        (click)="replace.emit(song())"
+    >
+        Replace
+    </button>
 </div>

@@ -1,8 +1,10 @@
-<h2>View/Edit Playlist</h2>
+<h1 class="header">View/Edit Playlist</h1>
 
-<p>This page displays the selected playlist and its songs.</p>
-<p>Users will be able to select songs to replace and confirm their changes.</p>
+<div class="main-card">
+    <p class="description">
+        Select a song to replace it with a randomly selected song.
+    </p>
 
-<app-playlist-song-list [playlistID]="playlistID()"></app-playlist-song-list>
-
-<app-replace-confirmation></app-replace-confirmation>
+    <app-playlist-song-list [playlistID]="playlistID()">
+    </app-playlist-song-list>
+</div>

@@ -44,10 +44,11 @@ describe('SongDetailCard', () => {
       .toContain('Test Song');
   });
 
-  it('should emit the selected song when editing', () => {
+
+  it('should emit the selected song when replacing', () => {
     let selectedSong: Song | undefined;
 
-    component.edit.subscribe(song => {
+    component.replace.subscribe(song => {
       selectedSong = song;
     });
 
@@ -55,4 +56,5 @@ describe('SongDetailCard', () => {
 
     expect(selectedSong).toEqual(testSong);
   });
+
 });

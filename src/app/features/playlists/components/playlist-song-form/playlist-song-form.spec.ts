@@ -81,7 +81,7 @@ describe('PlaylistSongForm', () => {
     component.onSubmit();
 
     const request = httpTesting.expectOne(
-      '/off-the-charts/song'
+      'http://localhost:8080/off-the-charts/song'
     );
 
     expect(request.request.method).toBe('POST');
@@ -117,7 +117,7 @@ describe('PlaylistSongForm', () => {
     component.onSubmit();
 
     const request = httpTesting.expectOne(
-      '/off-the-charts/song/1'
+      'http://localhost:8080/off-the-charts/song/1'
     );
 
     expect(request.request.method).toBe('PUT');
@@ -141,7 +141,7 @@ describe('PlaylistSongForm', () => {
 
     component.onSubmit();
 
-    httpTesting.expectOne('/off-the-charts/song').flush(
+    httpTesting.expectOne('http://localhost:8080/off-the-charts/song').flush(
       'Server error',
       {
         status: 500,

@@ -11,7 +11,7 @@ describe('PlaylistSong', () => {
   let service: PlaylistSong;
   let httpTesting: HttpTestingController;
 
-  const url = '/off-the-charts/song';
+  const url = 'http://localhost:8080/off-the-charts/song';
 
   const songData: SongRequestDto = {
     songName: 'Test Song',
@@ -55,17 +55,18 @@ describe('PlaylistSong', () => {
     expect(service).toBeTruthy();
   });
 
-  it('should fetch songs', () => {
-    service.getSongs().subscribe(songs => {
-      expect(songs).toEqual([testSong]);
-    });
-
-    const request = httpTesting.expectOne(url);
-
-    expect(request.request.method).toBe('GET');
-
-    request.flush([testSong]);
+  it('should fetch songs by playlist ID', () => {
+  service.getSongs(1).subscribe(songs => {
+    expect(songs).toEqual([testSong]);
   });
+
+  const request = httpTesting.expectOne(`${url}/playlist/1`);
+
+  expect(request.request.method).toBe('GET');
+
+  request.flush([testSong]);
+  });
+
 
   it('should create a song', () => {
     service.createSong(songData).subscribe(song => {
@@ -106,4 +107,27 @@ describe('PlaylistSong', () => {
 
     request.flush(updatedSong);
   });
+
+  it('should rerandomize a song in a playlist', () => {
+    service.rerandomizeSong(1, 7).subscribe();
+
+    const request = httpTesting.expectOne(
+      'http://localhost:8080/off-the-charts/playlist/1/songs/7/rerandomize'
+    );
+
+    expect(request.request.method).toBe('PUT');
+    expect(request.request.body).toBeNull();
+
+    request.flush({
+      playlistID: 1,
+      playlistName: 'Test Playlist',
+      genres: {
+        genreID: 1,
+        genreName: 'Rock'
+      },
+      creationTime: '2026-12-02T12:00:00',
+      numberSongs: 5
+    });
+  });
+
 });
