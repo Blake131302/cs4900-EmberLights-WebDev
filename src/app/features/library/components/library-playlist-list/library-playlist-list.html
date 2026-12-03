@@ -50,3 +50,19 @@
     </button>
 </nav>
 }
+
+<!-- Search Controls -->
+<div class="search-section">
+    <div class="search-group">
+        <div class="search-input-wrapper">
+        <input
+            id="search-input"
+            type="text"
+            class="form-control search-input"
+            placeholder="Search by title"
+            [formControl]="searchControl"
+            aria-describedby="search-help">
+        <span class="search-icon">🔍</span>
+        </div>
+    </div>
+</div>

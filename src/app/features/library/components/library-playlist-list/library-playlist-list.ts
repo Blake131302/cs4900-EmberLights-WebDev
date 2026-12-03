@@ -3,11 +3,11 @@ import { PlaylistService } from '../../../../services/playlist-list-service';
 import { Playlist } from '../../../../models/Playlist';
 import { LibraryPlaylistsDetails } from '../library-playlists-details/library-playlists-details';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { catchError, of } from 'rxjs';
-import { FormControl } from '@angular/forms';
+import { catchError, debounceTime, distinctUntilChanged, of } from 'rxjs';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
-  imports: [LibraryPlaylistsDetails],
+  imports: [LibraryPlaylistsDetails, ReactiveFormsModule],
   selector: 'library-playlist-list',
   styleUrl: 'library-playlist-list.scss',
   templateUrl: 'library-playlist-list.html',
@@ -18,7 +18,16 @@ export class LibraryPlaylistList {
   playlistService = inject(PlaylistService)
 
   readonly currentPage = signal<number>(1);
-  readonly pageSize = signal<number>(5);
+  readonly pageSize = signal<number>(10);
+  readonly searchControl = new FormControl('', { nonNullable: true });
+
+  private readonly searchQuery = toSignal(
+    this.searchControl.valueChanges.pipe(
+      debounceTime(300),
+      distinctUntilChanged()
+    ),
+    { initialValue: '' }
+  );
 
   private readonly fetchedPlaylists = toSignal(
     this.playlistService.getPlaylists().pipe(
@@ -30,10 +39,21 @@ export class LibraryPlaylistList {
     { initialValue: [] }
   );
 
-  readonly playlists = computed(() => [
-    ...this.fetchedPlaylists(),
-    ...this.playlistService.addedPlaylists(),
-  ]);
+  readonly playlists = computed(() => {
+    const query = this.searchQuery().trim().toLowerCase();
+    const allPlaylists = [
+      ...this.fetchedPlaylists(),
+      ...this.playlistService.addedPlaylists(),
+    ];
+
+    if (!query) {
+      return allPlaylists;
+    }
+
+    return allPlaylists.filter((playlist) =>
+      playlist.playlistName.toLowerCase().includes(query)
+    );
+  });
 
   readonly totalCount = computed(() => this.playlists().length);
   readonly totalPages = computed(() => Math.ceil(this.totalCount() / this.pageSize()) || 1);
@@ -43,6 +63,7 @@ export class LibraryPlaylistList {
     const end = start + this.pageSize();
     return this.playlists().slice(start, end);
   });
+
 
   onPageChange(page: number): void {
     if (page >= 1 && page <= this.totalPages()) {
