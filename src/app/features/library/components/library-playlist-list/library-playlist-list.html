@@ -1,4 +1,3 @@
-
 <ul class="library-playlist-list">
     <!--Header row-->
     <li class="playlist-header">
@@ -9,19 +8,45 @@
     </li>
 
     <!--List Contents-->
-    @for (playlist of playlists(); track playlist.playlistID) {
+    @for (playlist of paginatedPlaylists(); track playlist.playlistID) {
         <li class="playlist-row">
             <app-library-playlists-details [playlist]="playlist" />
         </li>
     } @empty {
         <li class="playlist-empty">No playlists.</li>
     }
-
-<!--
-    @if (playlists().length > 0) {
-    <li class="playlist-summary">
-        Total playlists: {{playlists().length}}
-    </li>
-    }
--->
 </ul>
+
+<!-- Pagination Controls -->
+@if (totalPages() > 1) {
+<nav class="pagination" aria-label="Work orders pagination">
+    <button 
+    type="button" 
+    [disabled]="currentPage() === 1" 
+    (click)="onPageChange(currentPage() - 1)"
+    aria-label="Previous page"
+    >
+    Previous
+    </button>
+
+    @for (page of getPaginationPages(); track page) {
+    <button 
+        type="button" 
+        [class.is-active]="page === currentPage()"
+        [attr.aria-current]="page === currentPage() ? 'page' : null"
+        (click)="onPageChange(page)"
+    >
+        {{ page }}
+    </button>
+    }
+
+    <button 
+    type="button" 
+    [disabled]="currentPage() === totalPages()" 
+    (click)="onPageChange(currentPage() + 1)"
+    aria-label="Next page"
+    >
+    Next
+    </button>
+</nav>
+}
