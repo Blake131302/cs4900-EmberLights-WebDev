@@ -4,7 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { GenreService } from './genre-service';
-import { PlaylistDto, PlaylistRequestDto } from '../models/playlistDto';
+import { PlaylistDto, PlaylistRequestDto } from '../models/Playlist';
 
 @Injectable({
     providedIn: 'root',

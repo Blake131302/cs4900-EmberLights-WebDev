@@ -1,5 +1,5 @@
 import { effect, input, output } from '@angular/core';
-import { PlaylistDto, PlaylistRequestDto } from '../../../../models/playlistDto';
+import { PlaylistDto, PlaylistRequestDto } from '../../../../models/Playlist';
 import { Component, HostListener, inject } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { GenreService } from '../../../../services/genre-service';
@@ -119,10 +119,12 @@ export class CreatePage implements HasUnsavedChanges {
     return dialogRef.afterClosed();
   }
 
-  @HostListener('window:beforeunload', ['$event'])
-  onBeforeUnload(event: BeforeUnloadEvent): void {
+@HostListener('window:beforeunload', ['$event'])
+onBeforeUnload(event: BeforeUnloadEvent): void {
+  if (this.playlistForm.dirty) {
     event.preventDefault();
   }
+}
   
 
   createPlaylist(playlistData: PlaylistRequestDto) {
