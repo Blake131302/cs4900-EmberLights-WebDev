@@ -1,6 +1,6 @@
 import { effect, input, output } from '@angular/core';
 import { PlaylistDto, PlaylistRequestDto } from '../../../../models/playlistDto';
-import { Component, DestroyRef, HostListener, inject } from '@angular/core';
+import { Component, HostListener, inject } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { GenreService } from '../../../../services/genre-service';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -9,8 +9,6 @@ import { Genre } from '../../../../models/Genre';
 import { FormBuilder, ReactiveFormsModule, Validators, ɵInternalFormsSharedModule } from '@angular/forms';
 import { PlaylistService } from '../../../../services/playlist-list-service';
 import { Router } from '@angular/router';
-import { LibraryPlaylistsDetails } from '../../../library/components/library-playlists-details/library-playlists-details';
-import { readonly } from '@angular/forms/signals';
 import { HasUnsavedChanges } from '../../../../shared/interfaces/unsaved-changes.guard';
 import { ConfirmCancel } from '../../../../shared/components/confirm-cancel/confirm-cancel';
 
@@ -27,7 +25,6 @@ export class CreatePage implements HasUnsavedChanges {
   private genreService = inject(GenreService);
 
   private router = inject(Router)
-  private destroyRef = inject(DestroyRef);
 
   readonly genres = toSignal(
     this.genreService.getGenres().pipe(
@@ -49,7 +46,13 @@ export class CreatePage implements HasUnsavedChanges {
   playlistForm = this.formbuilder.group({
     playlistName: ['', [Validators.required]],
     genreID: [null as number | null, [Validators.required]],
-    numberSongs: [null as number | null, [Validators.required]]
+    numberSongs: [null as number | null, 
+      [
+        Validators.required,
+        Validators.min(1),
+        Validators.pattern(/^\d+$/) //Enforce integer values only
+      ]
+    ]
   })
 
   constructor() {
@@ -66,7 +69,10 @@ export class CreatePage implements HasUnsavedChanges {
   }
 
   onSubmit(): void {
-    if (this.playlistForm.invalid) return;
+    if (this.playlistForm.invalid) {
+      this.playlistForm.markAllAsTouched();
+      return; 
+    }
 
     const raw = this.playlistForm.getRawValue();
     const updatingId = this.changingPlaylist()?.playlistID;

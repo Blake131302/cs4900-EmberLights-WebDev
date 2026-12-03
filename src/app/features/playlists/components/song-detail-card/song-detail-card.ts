@@ -9,6 +9,6 @@ import { Song } from '../../../../models/song';
 })
 export class SongDetailCard {
   song = input.required<Song>();
-  edit = output<Song>();
-  editDisabled = input(false);
+  replace = output<Song>();
+  replaceDisabled = input(false);
 }

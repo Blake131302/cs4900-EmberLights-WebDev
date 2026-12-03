@@ -1,3 +1,5 @@
+import { Song } from "./song";
+
 export interface GenreDto {
     genreID: number;
     genreName?: string;
@@ -15,6 +17,7 @@ export interface PlaylistDto {
     playlistID: number;
     playlistName: string;
     genres: GenreDto
+    songs: Song[];
     creationTime: string | number;
     numberSongs: number;
 }

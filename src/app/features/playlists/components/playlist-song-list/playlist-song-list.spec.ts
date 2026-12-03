@@ -10,6 +10,8 @@ describe('PlaylistSongList', () => {
   let component: PlaylistSongList;
   let fixture: ComponentFixture<PlaylistSongList>;
 
+  const url = 'http://localhost:8080/off-the-charts/song/playlist/1';
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PlaylistSongList],
@@ -22,13 +24,13 @@ describe('PlaylistSongList', () => {
     fixture = TestBed.createComponent(PlaylistSongList);
     component = fixture.componentInstance;
 
+    fixture.componentRef.setInput('playlistID', 1);
+
     fixture.detectChanges();
 
     const httpTesting = TestBed.inject(HttpTestingController);
 
-    httpTesting.expectOne(
-      '/off-the-charts/song'
-    ).flush([]);
+    httpTesting.expectOne(url).flush([]);
 
     await fixture.whenStable();
   });
@@ -50,7 +52,7 @@ describe('PlaylistSongList', () => {
     component.refreshSongs();
 
     const httpTesting = TestBed.inject(HttpTestingController);
-    const request = httpTesting.expectOne('/off-the-charts/song');
+    const request = httpTesting.expectOne(url);
 
     expect(request.request.method).toBe('GET');
 
@@ -62,7 +64,7 @@ describe('PlaylistSongList', () => {
 
     const httpTesting = TestBed.inject(HttpTestingController);
 
-    httpTesting.expectOne('/off-the-charts/song').flush(
+    httpTesting.expectOne(url).flush(
       'Server error',
       {
         status: 500,

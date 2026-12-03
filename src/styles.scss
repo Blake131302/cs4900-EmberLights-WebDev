@@ -1,6 +1,11 @@
 $background-color: #1E1E1E;
 $card-color: #AAAAAA;
 
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
 h1 {
     font-family: "Archivo Black", sans-serif;
     size: 40px;
@@ -37,6 +42,7 @@ html {
     grid-template-columns: auto 1fr;
     grid-template-rows: auto 1fr;
     min-height: 100vh;
+    margin: 0;
 }
 
 .site-banner {
