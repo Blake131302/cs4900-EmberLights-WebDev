@@ -1,5 +1,14 @@
-<h3>Confirm Song Replacement</h3>
+<div class="replace-dialogue">
+    <h2 mat-dialog-title class="title">Confirm Song Replacement</h2>
 
-<p>Are you sure you want to replace the selected songs?</p>
+    <mat-dialog-content>
+        <p class="prompt">
+            Are you sure you want to replace {{ data.name }} with a random song?
+        </p>
+    </mat-dialog-content>
 
-<p>Confirm and Cancel buttons will be implemented later.</p>
+    <mat-dialog-actions>
+        <button class="dialogue-button" mat-button (click)="dialogRef.close(false)">Cancel</button>
+        <button class="dialogue-button" mat-button (click)="dialogRef.close(true)">Confirm</button>
+    </mat-dialog-actions>
+</div>

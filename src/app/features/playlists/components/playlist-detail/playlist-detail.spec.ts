@@ -4,6 +4,8 @@ import {
   provideHttpClientTesting,
   HttpTestingController
 } from '@angular/common/http/testing';
+import { ActivatedRoute, convertToParamMap } from '@angular/router';
+import { of } from 'rxjs';
 import { PlaylistDetail } from './playlist-detail';
 
 describe('PlaylistDetail', () => {
@@ -15,7 +17,13 @@ describe('PlaylistDetail', () => {
       imports: [PlaylistDetail],
       providers: [
         provideHttpClient(),
-        provideHttpClientTesting()
+        provideHttpClientTesting(),
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            paramMap: of(convertToParamMap({ id: '1' }))
+          }
+        }
       ],
     }).compileComponents();
 
@@ -27,7 +35,7 @@ describe('PlaylistDetail', () => {
     const httpTesting = TestBed.inject(HttpTestingController);
 
     httpTesting.expectOne(
-      '/off-the-charts/song'
+      'http://localhost:8080/off-the-charts/song/playlist/1'
     ).flush([]);
 
     await fixture.whenStable();
@@ -39,5 +47,9 @@ describe('PlaylistDetail', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should read the playlist ID from the route', () => {
+    expect(component.playlistID()).toBe(1);
   });
 });
