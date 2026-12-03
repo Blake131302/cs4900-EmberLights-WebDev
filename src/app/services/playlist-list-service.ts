@@ -23,6 +23,10 @@ export class PlaylistService {
         return this.http.get<Playlist[]>(`${this.baseUrl}/playlist`)
     }
 
+    getPlaylistById(id: number): Observable<Playlist> {
+        return this.http.get<Playlist>(`${this.baseUrl}/playlist/${id}`);
+    }
+
     addPlaylist(playlist: PlaylistRequestDto): Observable<PlaylistDto> {
         return this.http.post<PlaylistDto>(`${this.baseUrl}/playlist`, playlist);
     }
